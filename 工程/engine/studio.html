@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'">
+<title>vibe-illustrating · Code Art 代码画室</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#13161b;--side:#1d2027;--raised:#292d36;--line:#343842;--txt:#e8eaf2;--low:#a1a9ba;--a:#94edda}
+body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.5 "Segoe UI","Microsoft YaHei UI",sans-serif;height:100dvh;display:grid;grid-template-rows:60px minmax(0,1fr) 32px;overflow:hidden}
+header,footer,.row,.bar,.tools,.heading,.timeline{display:flex;align-items:center;gap:8px}
+header,footer,aside,section,.timeline{background:var(--side)}
+header{padding:0 18px;border-bottom:1px solid var(--line)}footer{padding:0 16px;border-top:1px solid var(--line);color:var(--low);font-size:12px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px/1 'Segoe UI',sans-serif;letter-spacing:-.5px;margin-right:16px}
+.logo svg{width:30px;height:32px;color:var(--a)} .divider{height:21px;width:1px;background:var(--line);margin:0 5px}
+button,input,select{font:inherit;color:inherit;accent-color:var(--a);min-width:0}
+button,select{cursor:pointer;border:1px solid transparent;border-radius:7px;background:var(--raised);height:33px;padding:0 11px;white-space:nowrap}
+button:hover,select:hover{background:#383e49}button:disabled{opacity:.36;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--a)}
+button.active,.selected{background:#2c433f!important;color:var(--a)}button.primary{background:var(--a);color:#102925;font-weight:650}
+svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.icon{padding:0;width:34px;flex-shrink:0;background:transparent;display:grid;place-items:center}
+.grow{flex:1;min-width:0}.mono,output{font:12px Consolas,monospace;letter-spacing:.2px}
+main{display:grid;grid-template-columns:220px minmax(0,1fr) 258px;min-height:0}
+aside{overflow:auto;border-right:1px solid var(--line)}
+section{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line)}
+article{padding:16px;border-bottom:1px solid var(--line)}
+h2,.heading{font-weight:600;font-size:13px;margin:0 0 13px}.heading{justify-content:space-between}
+small,.sub{color:var(--low);font-size:12px}
+.tools{justify-content:space-between;padding:0 0 12px;gap:3px}.tools button{width:24%;height:38px;background:var(--raised)}
+input[type=range]{width:100%;height:5px;margin:12px 0 14px;cursor:pointer}
+label.row{justify-content:space-between;margin-top:9px;color:var(--low)}output{color:var(--txt)}
+input[type=color]{padding:0;border:0;width:30px;height:30px;background:none;cursor:pointer}
+input::-webkit-color-swatch-wrapper{padding:0} input::-webkit-color-swatch{border:1px solid #ffffff18;border-radius:7px}
+#paint{width:44px;height:38px}#hex{font:14px Consolas}#swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 6px}
+#swatches input{width:100%}#swatches button{height:30px;border-color:#ffffff20} .wide{width:100%}
+article p{font-size:12px;color:var(--low);margin:8px 0 0;line-height:1.7}
+#desk{display:grid;grid-template-rows:46px minmax(0,1fr) 64px;min-height:0;min-width:0;background:#14161b}
+.bar{padding:0 14px;gap:5px;color:var(--low);border-bottom:1px solid #ffffff09}
+.bar button{font-size:12px;background:none;height:29px;padding:0 7px}.bar button:hover{color:white;background:#ffffff0e}
+#viewport{overflow:hidden;position:relative;touch-action:none;background-color:#12151a;background-image:radial-gradient(#2c3038 0.8px,transparent 1px);background-size:17px 17px}
+#surface{position:absolute;transform-origin:0 0;box-shadow:0 12px 36px #0006;background:repeating-conic-gradient(#eee 0% 25%,#ccc 0% 50%) 0/18px 18px}
+#surface canvas{width:100%;height:100%;position:absolute;inset:0}
+.timeline{padding:0 15px;border-top:1px solid var(--line);gap:5px}.timeline .grow{margin:0 12px}
+#scrub{margin:0;height:5px;display:block}#readout{font-size:12px;color:var(--low);min-width:75px;text-align:right}
+#layerlist{overflow:auto;flex:1;padding:0 7px 14px}
+.group{padding:16px 9px 6px;font-size:11px;color:var(--low);letter-spacing:1.1px}
+.layer{display:flex;align-items:center;gap:9px;border-radius:6px;padding:6px 5px;cursor:pointer;min-height:44px}
+.layer:hover{background:#30343d}.layer canvas{border-radius:3px;background:repeating-conic-gradient(#484b53 0% 25%,#393c44 0% 50%) 0/9px 9px}
+.layer .icon{width:24px;height:28px}.layer svg{width:16px}.layer .name,.trim{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#status{color:var(--a)}#notice{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:#11151bef;border:1px solid var(--line);border-radius:8px;padding:10px 15px;max-width:95%;width:max-content;pointer-events:none}
+[hidden]{display:none!important}#rightTop{padding:14px 14px 4px}.row select{max-width:100%}
+#layerID{font-size:11px;display:block;margin-top:5px;overflow-wrap:anywhere}
+#regions{max-width:120px;height:29px;font-size:12px}
+@media(max-width:1100px){main{grid-template-columns:190px minmax(0,1fr) 215px}article{padding:12px}.logo{margin-right:0}.desktop{display:none}header{padding:0 10px;gap:5px}.bar{padding:0 6px}}
+@media(max-width:840px){main{grid-template-columns:1fr}aside,section{display:none;position:absolute;top:60px;bottom:32px;width:220px;z-index:5;box-shadow:0 10px 30px #0007}section{right:0}aside.show{display:block}section.show{display:flex}.logo span,#size,.narrow{display:none}.mobile{display:grid!important}header{gap:3px}.timeline{padding:0 4px}button,select{padding:0 7px}#regions{max-width:88px}}
+.mobile{display:none}@media(max-width:540px){header .icon{width:25px}header button,header select{padding:0 4px}#doc{width:63px}.logo,.bar .narrow2,#readout,.divider{display:none}header{padding:0 4px;overflow:auto}#doc{max-width:85px}footer{padding:0 8px}.bar{gap:1px}#status{flex:1}}
+
+#left{scrollbar-width:thin;scrollbar-color:#444a55 transparent}#left article{padding:13px 15px}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tools .icon{width:100%;height:33px}
+#brushMenu{height:25px;font-size:12px;padding:0 9px;color:var(--a)}
+#library{background:var(--side);border:1px solid #424954;border-radius:15px;width:min(880px,96vw);max-height:86dvh;padding:0;color:var(--txt);box-shadow:0 20px 80px #0009}
+#library::backdrop{background:#080e18aa;backdrop-filter:blur(4px)}
+#library .top{position:sticky;top:0;padding:16px 22px;background:#1d2027;z-index:3;border-bottom:1px solid var(--line)}
+#library h3{font-size:17px;margin:0}.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.pills button{padding:0 10px;font-size:12px;height:29px}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(166px,1fr));gap:10px;padding:16px 22px 22px}
+#cards button{white-space:normal;height:auto;min-height:115px;text-align:left;background:#262b34;padding:10px}
+#cards button:hover,#cards button.active{border-color:var(--a)}
+#cards canvas{display:block;width:100%;height:48px;margin:5px 0 3px;border-radius:4px;background:#14171d}
+#cards small{font-size:11px}#cards .mono{font-size:11px;color:var(--low)}
+#left details{padding-top:6px}summary{color:var(--a);cursor:pointer;font-size:12px}
+#left .opts,#rightTop .opts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.opts button{flex:1;font-size:12px;height:29px;padding:0 5px}
+#left .row input[type=color]{width:31px;height:31px}#left .row #paint{width:40px;height:36px}
+#left label.row{margin-top:7px}#left input[type=range]{margin:9px 0}
+#left .heading{margin-bottom:9px}
+#brushNote{margin-top:0}#clipTo{max-width:100%;height:28px;padding:0 4px;font-size:12px}
+#lock{font-size:11px;padding:0 7px} #lock:disabled{opacity:.5}
+#advanced input[type=checkbox]{vertical-align:middle}
+#areaTools select{height:30px;margin-top:8px}
+#surface .selection{pointer-events:none}
+#adjust{padding:4px 0 9px}#adjust input[type=range]{margin:7px 0}#rightTop{max-height:62%;overflow:auto}#resetColor{height:26px;font-size:12px}
+
+.group{display:flex;align-items:center;gap:5px;font-size:12px;letter-spacing:.4px;padding:6px 2px;margin-top:4px;border-bottom:1px solid #424550}
+.group .icon{width:26px;height:25px}.group svg{width:16px}
+.group .folder{flex:1;text-align:left;font-size:12px;color:#dbe0ee;border-color:transparent;background:transparent;padding:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.group .folder:hover{background:#393e48}.layer[hidden]{display:none}
+#readout{cursor:pointer}#readout:hover{color:white}#stepName{max-width:40%;font-size:11px;cursor:pointer;color:#e8c49d}
+</style></head><body>
+<header>
+<div class="logo"><svg viewBox="0 0 32 32"><path d="M10 6 2 16l8 10M22 6l8 10-8 10M19 3l-6 26" stroke-width="3"/></svg><span>Code Art</span></div>
+<select id="doc" aria-label="作品"></select>
+<button id="open">打开<span class="desktop">工程</span></button><input type="file" id="file" accept=".json" hidden>
+<button id="refOpen" title="从本机参考图新建等比例空白画布">参考<span class="desktop">图</span></button><input id="refFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<div class="divider"></div><button class="icon" id="undo"  data-i="undo" title="撤销 Ctrl+Z"></button><button class="icon" id="redo" data-i="redo" title="重做 Ctrl+Y"></button><span class="grow"></span>
+<button id="save">保存<span class="narrow"> JSON</span></button><select id="ratio" aria-label="导出倍率"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select><button id="psd" title="导出当前进度的分层文件">PSD</button><button class="primary" id="png"><span class="narrow">导出 </span>PNG</button>
+</header>
+<main>
+<aside id="left">
+<article id="refTools" hidden><div class="heading">参考图 <button id="refToggle" class="icon" title="切换参考图"></button></div>
+<label class="row">参考浓度<output id="refV"></output></label><input type="range" id="refAlpha" value="38" aria-label="参考浓度">
+<p>仅供对照，不写入工程和导出文件。</p></article>
+<article><div class="heading">工具<span class="sub" id="toolname"></span></div>
+<div class="tools"><button class="icon" data-tool="pen" data-i="pen" title="画笔 B"></button><button class="icon" data-tool="erase" data-i="erase" title="橡皮 E"></button><button class="icon" data-tool="pick" data-i="pick" title="取色 I"></button><button class="icon" data-tool="pan" data-i="pan" title="平移 H"></button>
+<button class="icon" data-tool="line" data-i="line" title="直线"></button><button class="icon" data-tool="lasso" data-i="lasso" title="套索填色 L"></button><button class="icon" data-tool="oval" data-i="oval" title="椭圆填色"></button><button class="icon" data-tool="box" data-i="box" title="矩形填色"></button></div>
+<div class="row"><input type="color" id="paint" value="#fff5ca" aria-label="前景色"><span id="hex" class="grow"></span><button class="icon" id="swap" title="交换双色 X">⇄</button><input type="color" id="paint2" value="#db6991" aria-label="渐变终色"></div>
+<div id="areaTools" hidden><select id="fillStyle" class="wide" aria-label="填色方式"><option value="flat">纯色填充</option><option value="vertical">纵向渐变</option><option value="horizontal">横向渐变</option><option value="radial">径向渐变</option><option value="mask">建立选区</option></select>
+<label class="row">扩边<output id="expandV"></output></label><input type="range" id="expand" min="0" max="12" value="0" step=".5" aria-label="扩边">
+<label class="row">羽化<output id="featherV"></output></label><input type="range" id="feather" min="0" max="36" value="0" step=".5" aria-label="羽化">
+</div><div class="opts" id="selectionTools" hidden><button id="clearMask">取消选区 · Ctrl+D</button></div></article>
+<article><div class="heading">笔刷<button id="brushMenu">笔刷库 · 30</button></div><select id="preset" class="wide" aria-label="笔刷"></select>
+<label class="row">直径<output id="diamV"></output></label><input id="diam" type="range" min="1" max="150" value="18" aria-label="直径">
+<label class="row">不透明度<output id="amountV"></output></label><input type="range" id="amount" value="90" aria-label="不透明度">
+<label class="row">硬度<output id="hardV"></output></label><input type="range" id="hard" value="98" aria-label="硬度">
+<canvas id="dab" width="360" height="86" style="width:100%;border-radius:6px;background:#14171d"></canvas><p id="brushNote"></p>
+<details id="advanced"><summary>笔尖动态与防抖</summary>
+<div id="params"></div>
+<label class="row"><span>数位笔压</span><input type="checkbox" id="pressure" checked></label>
+<label class="row"><span>左右对称绘制</span><input type="checkbox" id="symmetry"></label>
+<div class="opts"><button id="resetBrush">还原预设</button><button id="saveBrush">存笔刷</button><button id="loadBrush">读笔刷</button></div>
+<input type="file" id="brushFile" accept=".json" hidden>
+</details>
+</article>
+<article><div class="heading" id="palTitle">作品色板</div><div id="swatches"></div><p id="hint"></p></article>
+<article id="lights"><h2>环境光</h2><div id="lightlist"></div></article>
+</aside>
+<div id="desk">
+<div class="bar"><button id="toolMenu" class="icon mobile" data-i="pen" title="工具栏"></button>
+<button id="fit">适应</button><button id="zoomOut" aria-label="缩小">−</button><span class="mono" id="zoom"></span><button id="zoomIn" aria-label="放大">＋</button>
+<span class="grow"></span><select id="regions" aria-label="定位局部"></select><button id="mirror" title="水平翻转视图">镜像</button><button id="gray" title="查看明暗">灰度</button><button id="layerMenu" class="icon mobile" data-i="stack" title="图层"></button></div>
+<div id="viewport"><div id="surface"></div><div id="notice" hidden></div></div>
+<div class="timeline"><button class="icon" id="play" data-i="play" title="播放或暂停 · 空格"></button><button class="icon" id="prev" data-i="prev" title="上一笔"></button>
+<div class="grow"><input id="scrub" type="range" min="0" step="1" aria-label="逐笔回放"></div>
+<button class="icon" id="next" data-i="next" title="下一笔"></button><button class="icon" id="end" data-i="end" title="回到成稿"></button><span id="readout" class="mono"></span>
+<select id="speed" aria-label="回放速度"><option>0.5×</option><option>1×</option><option>4×</option><option selected>12×</option><option>30×</option></select></div>
+</div>
+<section id="right"><article id="rightTop"><div class="heading">图层 <span id="count" class="sub grow"></span><button id="add" class="icon" data-i="plus" title="新建绘制层"></button></div>
+<div class="row"><select class="grow" id="mode" aria-label="混合模式"></select><span id="opacityV" class="mono"></span></div>
+<input type="range" id="opacity" aria-label="图层不透明度">
+<div class="opts"><button id="lock" title="只允许在已有颜色上绘制">锁透明</button><select class="grow" id="clipTo" title="剪贴到下方指定图层" aria-label="剪贴来源"></select></div>
+<details id="adjust"><summary>图层调色</summary><div id="adjustList"></div><button id="resetColor" class="wide">还原图层颜色</button></details></article>
+<div id="layerlist"></div><article style="border-top:1px solid var(--line)"><div class="row"><b id="layerName" class="trim grow"></b><small id="markCount"></small></div><small id="layerID"></small></article>
+</section></main>
+<footer><span id="status" class="trim"></span><span class="grow"></span><span class="trim" id="stepName" title="定位到当前笔迹的图层"></span><div class="divider"></div><span id="size" class="mono"></span></footer>
+<dialog id="library"><div class="top"><div class="row"><h3 class="grow">笔刷库</h3><small>按用途选笔 · 试笔由引擎实时绘制</small><button id="closeLibrary" aria-label="关闭笔刷库">×</button></div><div class="pills" id="filters"></div></div><div id="cards"></div></dialog>
+<script>/*APP*/</script></body></html>

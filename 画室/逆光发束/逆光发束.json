@@ -1,0 +1,83 @@
+{
+  "format": "code-art/1",
+  "width": 560,
+  "height": 240,
+  "name": "逆光发束",
+  "background": "21233f",
+  "palette": {
+    "ink": "263555"
+  },
+  "paths": {
+    "lock": "M20 188 C160 156 202 -60 538 65 C286 29 307 238 20 188 Z"
+  },
+  "layers": [
+    {
+      "id": "ink",
+      "name": "发束",
+      "group": "画稿"
+    },
+    {
+      "id": "light",
+      "name": "发束反光",
+      "group": "画稿",
+      "clipTo": "ink"
+    }
+  ],
+  "strokes": [
+    {
+      "id": "base",
+      "layer": "ink",
+      "d": "@lock",
+      "col": [
+        98,
+        210,
+        402,
+        15,
+        "6acde8",
+        "aca8e6",
+        "ffe5f3"
+      ],
+      "k": "选区",
+      "blur": 0,
+      "expand": 0
+    },
+    {
+      "k": "笔触",
+      "preset": "fold",
+      "w": 76,
+      "id": "shade",
+      "layer": "ink",
+      "lockAlpha": true,
+      "col": "4c488b",
+      "opacity": 0.64,
+      "d": "M62 190 Q148 196 280 112"
+    },
+    {
+      "k": "笔触",
+      "preset": "sheen",
+      "w": 67,
+      "id": "silk",
+      "layer": "light",
+      "col": "fff9f4",
+      "opacity": 0.85,
+      "d": "M92 168 C210 148 246 6 490 56"
+    },
+    {
+      "k": "笔触",
+      "preset": "bundle",
+      "w": 27,
+      "id": "tips",
+      "layer": "light",
+      "col": "dbfcff",
+      "opacity": 0.74,
+      "d": "M20 188 Q122.1 159.41 178.65 134.96 Q235.21 110.51 304.64 89.23 Q374.07 67.96 447.04 64.98 L520 62",
+      "force": [
+        0.35,
+        0.93,
+        0.78,
+        0.29,
+        0.1
+      ]
+    }
+  ]
+}

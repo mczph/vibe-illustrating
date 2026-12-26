@@ -6,9 +6,16 @@
   "name": "code-art",
   "private": true,
   "scripts": {
-    "build": "node build.js",
-    "test": "node timing.js && node check-previews.js",
-    "preview": "node test.js",
-    "cover": "node cover-4x3.js"
-  }
+    "build": "npm run studio",
+    "studio": "node engine/studio.js",
+    "render": "node engine/cli.js",
+    "swatches": "node engine/swatch.js",
+    "example": "node engine/cli.js luna --scale 2 --json --psd --qa --out ../画室",
+    "example:harbor": "node engine/cli.js harbor --json --psd --qa --out ../画室/春渡",
+    "example:lock": "node artworks/lock.js",
+    "test": "node --test engine/test.js engine/tools.test.js",
+    "test:engine": "node --test engine/test.js engine/tools.test.js",
+    "test:studio": "node engine/studio.js && python -X utf8 engine/browser-test.py"
+  },
+  "main": "engine/index.js"
 }

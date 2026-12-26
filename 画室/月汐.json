@@ -1,0 +1,2168 @@
+{
+  "format": "code-art/1",
+  "name": "月汐",
+  "width": 960,
+  "height": 720,
+  "palette": {
+    "skin": "ffdfd0",
+    "flush": "f08386",
+    "line": "33203e",
+    "sea": "117181",
+    "tide": "27ded5",
+    "foam": "d1fff2",
+    "sun": "ffe092",
+    "hair": "554375",
+    "strand": "ac8ccc",
+    "light": "fff2e3"
+  },
+  "lights": [
+    {
+      "direction": [
+        -1,
+        -0.4
+      ],
+      "color": "$light",
+      "strength": 0.36
+    },
+    {
+      "direction": [
+        1,
+        -0.6
+      ],
+      "color": "$tide",
+      "strength": 0.55,
+      "rim": true
+    }
+  ],
+  "paths": {
+    "eye": "M119 370 Q200 194 409 190 C584 169 712 282 790 426 Q627 505 451 526 Q240 541 119 370 Z",
+    "iris": "M263 326 C263 207 344 140 445 144 C565 143 635 234 629 346 C624 450 556 520 443 524 C342 519 261 440 263 326 Z",
+    "bang": "M161 -30 C184 98 287 160 434 217 C340 204 210 145 158 100 Q200 187 313 238 Q128 201 60 83 L-15 222 L-20 -20 Z",
+    "side": "M566 -20 C740 81 686 191 1020 357 L985 585 Q867 523 776 362 Q765 428 826 521 C688 394 790 170 566 -20 Z"
+  },
+  "structure": {
+    "above": [
+      [
+        "lash",
+        "sea"
+      ],
+      [
+        "fringe",
+        "lash"
+      ],
+      [
+        "gleam",
+        "pupil"
+      ]
+    ],
+    "regions": {
+      "虹膜": [
+        257,
+        176,
+        398,
+        365
+      ],
+      "眼尾": [
+        43,
+        200,
+        210,
+        206
+      ],
+      "发丝": [
+        655,
+        122,
+        295,
+        361
+      ]
+    },
+    "probes": [
+      {
+        "layer": "sea",
+        "x": 421,
+        "y": 395,
+        "min": 250
+      },
+      {
+        "layer": "sea",
+        "x": 125,
+        "y": 110,
+        "min": 0,
+        "max": 0
+      }
+    ]
+  },
+  "layers": [
+    {
+      "id": "skin",
+      "group": "肌肤",
+      "name": "底色"
+    },
+    {
+      "id": "orbit",
+      "group": "肌肤",
+      "name": "眼窝"
+    },
+    {
+      "id": "white",
+      "group": "眼睛",
+      "name": "眼白"
+    },
+    {
+      "id": "sea",
+      "group": "眼睛",
+      "name": "虹膜"
+    },
+    {
+      "id": "pupil",
+      "group": "眼睛",
+      "name": "瞳孔"
+    },
+    {
+      "id": "depth",
+      "group": "眼睛",
+      "name": "上睑投影",
+      "mode": "multiply"
+    },
+    {
+      "id": "gleam",
+      "group": "眼睛",
+      "name": "水面星光",
+      "mode": "screen"
+    },
+    {
+      "id": "lash",
+      "group": "眼睛",
+      "name": "睫线"
+    },
+    {
+      "id": "cast",
+      "group": "发丝",
+      "name": "发影"
+    },
+    {
+      "id": "fringe",
+      "group": "发丝",
+      "name": "前发"
+    },
+    {
+      "id": "foil",
+      "group": "点缀",
+      "name": "金箔"
+    }
+  ],
+  "strokes": [
+    {
+      "id": "skin.base",
+      "layer": "skin",
+      "k": "选区",
+      "col": [
+        60,
+        20,
+        475,
+        680,
+        "cb8497",
+        "$skin",
+        "fff1da"
+      ],
+      "d": "M0 0 L960 0 L960 720 L0 720 Z",
+      "a": 1,
+      "blur": 0
+    },
+    {
+      "id": "skin.blush",
+      "layer": "skin",
+      "k": "柔光",
+      "col": "$flush",
+      "dot": [
+        154,
+        548,
+        386,
+        163
+      ],
+      "a": 0.85
+    },
+    {
+      "id": "skin.blush2",
+      "layer": "skin",
+      "k": "柔光",
+      "col": "fdadae",
+      "dot": [
+        800,
+        387,
+        214,
+        244
+      ],
+      "a": 0.62
+    },
+    {
+      "id": "skin.light",
+      "layer": "skin",
+      "k": "柔光",
+      "col": "fff9e8",
+      "dot": [
+        620,
+        625,
+        284,
+        154
+      ],
+      "a": 0.72
+    },
+    {
+      "id": "orbit.shadow",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "a44a66",
+      "d": "M75 386 C229 53 604 132 745 374",
+      "w": 117,
+      "preset": "air",
+      "a": 0.54
+    },
+    {
+      "id": "orbit.crease",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "$line",
+      "d": "M95 305 C210 117 417 115 601 196",
+      "w": 5,
+      "preset": "ink",
+      "a": 0.69
+    },
+    {
+      "id": "orbit.gloss",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "$light",
+      "d": "M158 253 Q283 129 478 161",
+      "w": 8,
+      "preset": "silk",
+      "a": 0.8
+    },
+    {
+      "id": "orbit.eyebrow",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "$line",
+      "d": "M83 170 Q315 -15 651 135",
+      "w": 26,
+      "preset": "hair",
+      "a": 0.87
+    },
+    {
+      "id": "orbit.flush0",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "d15f72",
+      "d": "M91 513 Q92 532 102 550",
+      "w": 2,
+      "preset": "pencil",
+      "a": 0.57
+    },
+    {
+      "id": "orbit.flush1",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "d15f72",
+      "d": "M105 517.2836017653951 Q106 532 116 550",
+      "w": 2,
+      "preset": "pencil",
+      "a": 0.57
+    },
+    {
+      "id": "orbit.flush2",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "d15f72",
+      "d": "M119 520.8909169998948 Q120 532 130 550",
+      "w": 2,
+      "preset": "pencil",
+      "a": 0.57
+    },
+    {
+      "id": "orbit.flush3",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "d15f72",
+      "d": "M133 523.2524299456395 Q134 532 144 550",
+      "w": 2,
+      "preset": "pencil",
+      "a": 0.57
+    },
+    {
+      "id": "orbit.flush4",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "d15f72",
+      "d": "M147 523.9953096334566 Q148 532 158 550",
+      "w": 2,
+      "preset": "pencil",
+      "a": 0.57
+    },
+    {
+      "id": "orbit.flush5",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "d15f72",
+      "d": "M161 523.0022716950825 Q162 532 172 550",
+      "w": 2,
+      "preset": "pencil",
+      "a": 0.57
+    },
+    {
+      "id": "orbit.flush6",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "d15f72",
+      "d": "M175 520.4300949860626 Q176 532 186 550",
+      "w": 2,
+      "preset": "pencil",
+      "a": 0.57
+    },
+    {
+      "id": "orbit.flush7",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "d15f72",
+      "d": "M189 516.684869651715 Q190 532 200 550",
+      "w": 2,
+      "preset": "pencil",
+      "a": 0.57
+    },
+    {
+      "id": "orbit.flush8",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "d15f72",
+      "d": "M203 512.3578844222966 Q204 532 214 550",
+      "w": 2,
+      "preset": "pencil",
+      "a": 0.57
+    },
+    {
+      "id": "orbit.flush9",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "d15f72",
+      "d": "M217 508.13227512375664 Q218 532 228 550",
+      "w": 2,
+      "preset": "pencil",
+      "a": 0.57
+    },
+    {
+      "id": "orbit.flush10",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "d15f72",
+      "d": "M231 504.6751725516128 Q232 532 242 550",
+      "w": 2,
+      "preset": "pencil",
+      "a": 0.57
+    },
+    {
+      "id": "orbit.flush11",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "d15f72",
+      "d": "M245 502.53237718721533 Q246 532 256 550",
+      "w": 2,
+      "preset": "pencil",
+      "a": 0.57
+    },
+    {
+      "id": "orbit.flush12",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "d15f72",
+      "d": "M259 502.04218930280575 Q260 532 270 550",
+      "w": 2,
+      "preset": "pencil",
+      "a": 0.57
+    },
+    {
+      "id": "orbit.flush13",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "d15f72",
+      "d": "M273 503.2819987870783 Q274 532 284 550",
+      "w": 2,
+      "preset": "pencil",
+      "a": 0.57
+    },
+    {
+      "id": "orbit.flush14",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "d15f72",
+      "d": "M287 506.0560669834045 Q288 532 298 550",
+      "w": 2,
+      "preset": "pencil",
+      "a": 0.57
+    },
+    {
+      "id": "orbit.flush15",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "d15f72",
+      "d": "M301 509.9264295198118 Q302 532 312 550",
+      "w": 2,
+      "preset": "pencil",
+      "a": 0.57
+    },
+    {
+      "id": "orbit.lower",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "bf536c",
+      "d": "M139 433 Q307 638 686 476",
+      "w": 32,
+      "preset": "silk",
+      "a": 0.46
+    },
+    {
+      "id": "orbit.lower2",
+      "layer": "orbit",
+      "k": "笔触",
+      "col": "fff6dc",
+      "d": "M254 514 Q360 572 545 525",
+      "w": 13,
+      "preset": "silk",
+      "a": 1
+    },
+    {
+      "id": "white.base",
+      "layer": "white",
+      "k": "选区",
+      "col": [
+        475,
+        184,
+        405,
+        538,
+        "716289",
+        "c6b8ce",
+        "fff4ea",
+        "fffdf8"
+      ],
+      "d": "@eye",
+      "a": 1,
+      "blur": 0
+    },
+    {
+      "id": "white.tear",
+      "layer": "white",
+      "k": "选区",
+      "col": "eca4a3",
+      "d": "M685 471 Q754 420 699 321 L818 443 Z",
+      "a": 0.47,
+      "clip": "@eye",
+      "blur": 5
+    },
+    {
+      "id": "sea.rim",
+      "layer": "sea",
+      "k": "选区",
+      "col": "$line",
+      "d": "@iris",
+      "a": 1,
+      "clip": "@eye",
+      "blur": 0
+    },
+    {
+      "id": "sea.water",
+      "layer": "sea",
+      "k": "选区",
+      "col": [
+        455,
+        196,
+        430,
+        525,
+        "20183d",
+        "212559",
+        "$sea",
+        "$tide",
+        "$foam"
+      ],
+      "d": "M275 329 C277 103 625 105 618 342 C612 571 277 563 275 329 Z",
+      "a": 1,
+      "clip": "@eye",
+      "blur": 0
+    },
+    {
+      "id": "sea.pool",
+      "layer": "sea",
+      "k": "柔光",
+      "col": "$tide",
+      "dot": [
+        433,
+        428,
+        161,
+        96
+      ],
+      "a": 0.87,
+      "clip": "@iris"
+    },
+    {
+      "id": "sea.ray0",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$sea",
+      "d": "M549.09 351.96 L582.48 358.76",
+      "w": 2,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray1",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M533.11 353.36 L566.16 361.77",
+      "w": 3,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray2",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M554.94 364.24 L587.60 374.26",
+      "w": 4,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray3",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M555.50 370.21 L587.69 381.81",
+      "w": 5,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray4",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$sea",
+      "d": "M530.30 366.30 L561.95 379.46",
+      "w": 6,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray5",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M539.22 375.11 L570.26 389.79",
+      "w": 2,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray6",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M553.92 388.03 L584.29 404.20",
+      "w": 3,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray7",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M532.23 382.47 L561.87 400.11",
+      "w": 4,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray8",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$sea",
+      "d": "M524.19 383.08 L553.04 402.14",
+      "w": 5,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray9",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M542.87 401.37 L570.85 421.81",
+      "w": 6,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray10",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M533.80 401.53 L560.87 423.32",
+      "w": 2,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray11",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M514.10 391.94 L540.19 415.02",
+      "w": 3,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray12",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$sea",
+      "d": "M525.52 408.20 L550.58 432.52",
+      "w": 4,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray13",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M529.76 419.74 L553.73 445.26",
+      "w": 5,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray14",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M508.81 405.04 L531.65 431.70",
+      "w": 6,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray15",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M507.38 410.31 L529.04 438.05",
+      "w": 2,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray16",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$sea",
+      "d": "M518.02 432.10 L538.46 460.87",
+      "w": 3,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray17",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M504.51 422.34 L523.67 452.07",
+      "w": 4,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray18",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M492.64 412.48 L510.50 443.12",
+      "w": 5,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray19",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M500.73 435.76 L517.24 467.24",
+      "w": 6,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray20",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$sea",
+      "d": "M496.76 439.74 L511.88 471.99",
+      "w": 2,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray21",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M481.86 419.27 L495.56 452.22",
+      "w": 3,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray22",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M482.35 432.30 L494.60 465.88",
+      "w": 4,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray23",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M483.66 451.32 L494.44 485.46",
+      "w": 5,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray24",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$sea",
+      "d": "M472.24 431.68 L481.53 466.31",
+      "w": 6,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray25",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M466.42 427.00 L474.19 462.05",
+      "w": 2,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray26",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M466.89 453.04 L473.14 488.42",
+      "w": 3,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray27",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M460.38 446.03 L465.08 481.68",
+      "w": 4,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray28",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$sea",
+      "d": "M453.34 425.61 L456.49 461.46",
+      "w": 5,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray29",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M450.13 445.52 L451.72 481.48",
+      "w": 6,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray30",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M445.10 455.97 L445.12 491.97",
+      "w": 2,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray31",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M440.72 430.56 L439.19 466.52",
+      "w": 3,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray32",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$sea",
+      "d": "M436.05 433.84 L432.95 469.69",
+      "w": 4,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray33",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M428.37 456.40 L423.72 492.07",
+      "w": 5,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray34",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M425.84 439.31 L419.65 474.71",
+      "w": 6,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray35",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M424.35 424.37 L416.63 459.42",
+      "w": 2,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray36",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$sea",
+      "d": "M413.70 446.65 L404.46 481.30",
+      "w": 3,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray37",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M408.35 445.89 L397.62 480.05",
+      "w": 4,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray38",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M412.23 420.86 L400.02 454.46",
+      "w": 5,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray39",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M403.23 430.85 L389.58 463.82",
+      "w": 6,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray40",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$sea",
+      "d": "M391.01 444.67 L375.94 476.94",
+      "w": 2,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray41",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M396.95 422.25 L380.50 453.75",
+      "w": 3,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray42",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M395.83 415.24 L378.02 445.91",
+      "w": 4,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray43",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M377.87 433.86 L358.75 463.62",
+      "w": 5,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray44",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$sea",
+      "d": "M378.58 423.61 L358.19 452.42",
+      "w": 6,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray45",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M387.76 404.32 L366.14 432.10",
+      "w": 2,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray46",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M371.18 416.34 L348.37 443.04",
+      "w": 3,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray47",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M360.67 419.59 L336.73 445.15",
+      "w": 4,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray48",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$sea",
+      "d": "M375.54 398.26 L350.52 422.63",
+      "w": 5,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray49",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M369.40 397.58 L343.35 420.70",
+      "w": 6,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray50",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M348.25 407.83 L321.21 429.66",
+      "w": 2,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray51",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M358.90 393.46 L330.94 413.96",
+      "w": 3,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray52",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$sea",
+      "d": "M367.87 381.97 L339.05 401.08",
+      "w": 4,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray53",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M344.39 390.21 L314.77 407.90",
+      "w": 5,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray54",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M341.68 385.42 L311.33 401.65",
+      "w": 6,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray55",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M361.86 370.33 L330.84 385.06",
+      "w": 2,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray56",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$sea",
+      "d": "M347.84 371.15 L316.21 384.35",
+      "w": 3,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray57",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M329.81 372.02 L297.65 383.67",
+      "w": 4,
+      "preset": "silk",
+      "a": 0.3,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray58",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M350.05 360.07 L317.41 370.14",
+      "w": 5,
+      "preset": "silk",
+      "a": 0.38,
+      "clip": "@eye"
+    },
+    {
+      "id": "sea.ray59",
+      "layer": "sea",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M353.47 354.34 L320.43 362.81",
+      "w": 6,
+      "preset": "silk",
+      "a": 0.45999999999999996,
+      "clip": "@eye"
+    },
+    {
+      "id": "pupil.outer",
+      "layer": "pupil",
+      "k": "点彩",
+      "col": "151740",
+      "dot": [
+        444,
+        321,
+        89,
+        122
+      ],
+      "a": 0.73,
+      "clip": "@eye"
+    },
+    {
+      "id": "pupil.inner",
+      "layer": "pupil",
+      "k": "点彩",
+      "col": [
+        461,
+        220,
+        437,
+        434,
+        "171634",
+        "152649",
+        "009999"
+      ],
+      "dot": [
+        444,
+        318,
+        72,
+        110
+      ],
+      "a": 1,
+      "clip": "@eye"
+    },
+    {
+      "id": "pupil.mist",
+      "layer": "pupil",
+      "k": "柔光",
+      "col": "$tide",
+      "dot": [
+        449,
+        429,
+        108,
+        60
+      ],
+      "a": 0.8
+    },
+    {
+      "id": "pupil.moon",
+      "layer": "pupil",
+      "k": "选区",
+      "col": "$sun",
+      "d": "M402 300 Q385 396 478 372 C429 427 360 351 402 300 Z",
+      "a": 1,
+      "blur": 0
+    },
+    {
+      "id": "pupil.moonlight",
+      "layer": "pupil",
+      "k": "柔光",
+      "col": "$sun",
+      "dot": [
+        427,
+        374,
+        82,
+        60
+      ],
+      "a": 0.59
+    },
+    {
+      "id": "depth.shade",
+      "layer": "depth",
+      "k": "选区",
+      "col": [
+        398,
+        179,
+        420,
+        346,
+        "5b427e",
+        "856c9e",
+        "f7ddec"
+      ],
+      "d": "M67 161 L814 134 L800 397 Q434 256 162 373 Z",
+      "a": 0.74,
+      "clip": "@eye",
+      "blur": 8
+    },
+    {
+      "id": "gleam.arc",
+      "layer": "gleam",
+      "k": "笔触",
+      "col": "$foam",
+      "d": "M293 391 Q408 593 582 419",
+      "w": 11,
+      "preset": "silk",
+      "a": 0.78
+    },
+    {
+      "id": "gleam.mist0",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        326,
+        265,
+        1,
+        1
+      ],
+      "a": 0.32
+    },
+    {
+      "id": "gleam.mist1",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        409,
+        332,
+        2,
+        2
+      ],
+      "a": 0.47
+    },
+    {
+      "id": "gleam.mist2",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        492,
+        399,
+        3,
+        3
+      ],
+      "a": 0.62
+    },
+    {
+      "id": "gleam.mist3",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        335,
+        319,
+        1,
+        1
+      ],
+      "a": 0.77
+    },
+    {
+      "id": "gleam.mist4",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        418,
+        386,
+        2,
+        2
+      ],
+      "a": 0.32
+    },
+    {
+      "id": "gleam.mist5",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        501,
+        306,
+        3,
+        3
+      ],
+      "a": 0.47
+    },
+    {
+      "id": "gleam.mist6",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        344,
+        373,
+        1,
+        1
+      ],
+      "a": 0.62
+    },
+    {
+      "id": "gleam.mist7",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        427,
+        293,
+        2,
+        2
+      ],
+      "a": 0.77
+    },
+    {
+      "id": "gleam.mist8",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        510,
+        360,
+        3,
+        3
+      ],
+      "a": 0.32
+    },
+    {
+      "id": "gleam.mist9",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        353,
+        280,
+        1,
+        1
+      ],
+      "a": 0.47
+    },
+    {
+      "id": "gleam.mist10",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        436,
+        347,
+        2,
+        2
+      ],
+      "a": 0.62
+    },
+    {
+      "id": "gleam.mist11",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        519,
+        267,
+        3,
+        3
+      ],
+      "a": 0.77
+    },
+    {
+      "id": "gleam.mist12",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        362,
+        334,
+        1,
+        1
+      ],
+      "a": 0.32
+    },
+    {
+      "id": "gleam.mist13",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        445,
+        401,
+        2,
+        2
+      ],
+      "a": 0.47
+    },
+    {
+      "id": "gleam.mist14",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        528,
+        321,
+        3,
+        3
+      ],
+      "a": 0.62
+    },
+    {
+      "id": "gleam.mist15",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        371,
+        388,
+        1,
+        1
+      ],
+      "a": 0.77
+    },
+    {
+      "id": "gleam.mist16",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        454,
+        308,
+        2,
+        2
+      ],
+      "a": 0.32
+    },
+    {
+      "id": "gleam.mist17",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        537,
+        375,
+        3,
+        3
+      ],
+      "a": 0.47
+    },
+    {
+      "id": "gleam.mist18",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        380,
+        295,
+        1,
+        1
+      ],
+      "a": 0.62
+    },
+    {
+      "id": "gleam.mist19",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        463,
+        362,
+        2,
+        2
+      ],
+      "a": 0.77
+    },
+    {
+      "id": "gleam.mist20",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        546,
+        282,
+        3,
+        3
+      ],
+      "a": 0.32
+    },
+    {
+      "id": "gleam.mist21",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        389,
+        349,
+        1,
+        1
+      ],
+      "a": 0.47
+    },
+    {
+      "id": "gleam.mist22",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        472,
+        269,
+        2,
+        2
+      ],
+      "a": 0.62
+    },
+    {
+      "id": "gleam.mist23",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "$foam",
+      "dot": [
+        555,
+        336,
+        3,
+        3
+      ],
+      "a": 0.77
+    },
+    {
+      "id": "gleam.aura",
+      "layer": "gleam",
+      "k": "柔光",
+      "col": "89dfff",
+      "dot": [
+        342,
+        269,
+        121,
+        97
+      ],
+      "a": 0.72
+    },
+    {
+      "id": "gleam.white",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "ffffff",
+      "dot": [
+        343,
+        265,
+        39,
+        29
+      ],
+      "a": 0.96
+    },
+    {
+      "id": "gleam.small",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "ffffff",
+      "dot": [
+        296,
+        301,
+        11,
+        9
+      ],
+      "a": 0.95
+    },
+    {
+      "id": "gleam.shine",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "ffffff",
+      "dot": [
+        536,
+        438,
+        22,
+        8
+      ],
+      "a": 0.8
+    },
+    {
+      "id": "gleam.edge",
+      "layer": "gleam",
+      "k": "点彩",
+      "col": "ffffff",
+      "dot": [
+        599,
+        372,
+        16,
+        16
+      ],
+      "a": 0.93
+    },
+    {
+      "id": "gleam.spark",
+      "layer": "gleam",
+      "k": "选区",
+      "col": "$sun",
+      "d": "M534 259 Q534 310 561.54 310 Q534 310 534 361 Q534 310 506.46 310 Q534 310 534 259 Z",
+      "a": 1,
+      "blur": 0
+    },
+    {
+      "id": "gleam.spark2",
+      "layer": "gleam",
+      "k": "选区",
+      "col": "$sun",
+      "d": "M578 256 Q578 275 588.26 275 Q578 275 578 294 Q578 275 567.74 275 Q578 275 578 256 Z",
+      "a": 1,
+      "blur": 0
+    },
+    {
+      "id": "lash.liner",
+      "layer": "lash",
+      "k": "选区",
+      "col": [
+        122,
+        282,
+        791,
+        321,
+        "$line",
+        "201736",
+        "572e4e"
+      ],
+      "d": "M47 293 Q93 334 160 270 C334 81 670 136 796 433 C638 192 468 151 274 243 Q163 293 127 393 Q141 352 47 293 Z",
+      "a": 1,
+      "blur": 0
+    },
+    {
+      "id": "lash.top",
+      "layer": "lash",
+      "k": "笔触",
+      "col": "$line",
+      "d": "M54 298 C155 364 218 85 557 193",
+      "w": 10,
+      "preset": "ink",
+      "a": 1
+    },
+    {
+      "id": "lash.lash0",
+      "layer": "lash",
+      "k": "笔触",
+      "col": "$line",
+      "d": "M143 327 Q124 336 30 309",
+      "w": 13,
+      "preset": "ink",
+      "a": 1,
+      "brush": {
+        "pressure": [
+          1,
+          0.64,
+          0.02
+        ]
+      }
+    },
+    {
+      "id": "lash.lash1",
+      "layer": "lash",
+      "k": "笔触",
+      "col": "$line",
+      "d": "M163 301 Q141 310 55 283",
+      "w": 12,
+      "preset": "ink",
+      "a": 1,
+      "brush": {
+        "pressure": [
+          1,
+          0.64,
+          0.02
+        ]
+      }
+    },
+    {
+      "id": "lash.lash2",
+      "layer": "lash",
+      "k": "笔触",
+      "col": "$line",
+      "d": "M183 284 Q158 295 86 249",
+      "w": 11,
+      "preset": "ink",
+      "a": 1,
+      "brush": {
+        "pressure": [
+          1,
+          0.64,
+          0.02
+        ]
+      }
+    },
+    {
+      "id": "lash.lash3",
+      "layer": "lash",
+      "k": "笔触",
+      "col": "$line",
+      "d": "M203 266 Q175 272 126 214",
+      "w": 10,
+      "preset": "ink",
+      "a": 1,
+      "brush": {
+        "pressure": [
+          1,
+          0.64,
+          0.02
+        ]
+      }
+    },
+    {
+      "id": "lash.lash4",
+      "layer": "lash",
+      "k": "笔触",
+      "col": "$line",
+      "d": "M223 250 Q192 258 165 198",
+      "w": 9,
+      "preset": "ink",
+      "a": 1,
+      "brush": {
+        "pressure": [
+          1,
+          0.64,
+          0.02
+        ]
+      }
+    },
+    {
+      "id": "lash.lash5",
+      "layer": "lash",
+      "k": "笔触",
+      "col": "$line",
+      "d": "M243 237 Q209 239 204 184",
+      "w": 8,
+      "preset": "ink",
+      "a": 1,
+      "brush": {
+        "pressure": [
+          1,
+          0.64,
+          0.02
+        ]
+      }
+    },
+    {
+      "id": "lash.bottom",
+      "layer": "lash",
+      "k": "笔触",
+      "col": "77384d",
+      "d": "M123 371 Q240 541 451 526 Q627 505 785 427",
+      "w": 5,
+      "preset": "ink",
+      "a": 0.93
+    },
+    {
+      "id": "lash.lower0",
+      "layer": "lash",
+      "k": "笔触",
+      "col": "8e4057",
+      "d": "M172 433 Q165 454 141 461",
+      "w": 5,
+      "preset": "hair",
+      "a": 0.82,
+      "brush": {
+        "pressure": [
+          1,
+          0.55,
+          0.02
+        ]
+      }
+    },
+    {
+      "id": "lash.lower1",
+      "layer": "lash",
+      "k": "笔触",
+      "col": "8e4057",
+      "d": "M192 449 Q185 465 163 473",
+      "w": 5,
+      "preset": "hair",
+      "a": 0.82,
+      "brush": {
+        "pressure": [
+          1,
+          0.55,
+          0.02
+        ]
+      }
+    },
+    {
+      "id": "lash.lower2",
+      "layer": "lash",
+      "k": "笔触",
+      "col": "8e4057",
+      "d": "M212 463 Q205 478 185 488",
+      "w": 5,
+      "preset": "hair",
+      "a": 0.82,
+      "brush": {
+        "pressure": [
+          1,
+          0.55,
+          0.02
+        ]
+      }
+    },
+    {
+      "id": "lash.lower3",
+      "layer": "lash",
+      "k": "笔触",
+      "col": "8e4057",
+      "d": "M232 477 Q225 489 207 499",
+      "w": 5,
+      "preset": "hair",
+      "a": 0.82,
+      "brush": {
+        "pressure": [
+          1,
+          0.55,
+          0.02
+        ]
+      }
+    },
+    {
+      "id": "lash.lower4",
+      "layer": "lash",
+      "k": "笔触",
+      "col": "8e4057",
+      "d": "M252 487 Q245 500 229 508",
+      "w": 5,
+      "preset": "hair",
+      "a": 0.82,
+      "brush": {
+        "pressure": [
+          1,
+          0.55,
+          0.02
+        ]
+      }
+    },
+    {
+      "id": "lash.rim",
+      "layer": "lash",
+      "k": "笔触",
+      "col": "$sun",
+      "d": "M228 220 Q348 145 482 176",
+      "w": 4,
+      "preset": "hair",
+      "a": 0.84
+    },
+    {
+      "id": "cast.bang",
+      "layer": "cast",
+      "k": "选区",
+      "col": "7a466b",
+      "d": "@bang",
+      "a": 0.53,
+      "clip": null,
+      "blur": 19
+    },
+    {
+      "id": "cast.side",
+      "layer": "cast",
+      "k": "选区",
+      "col": "7a466b",
+      "d": "@side",
+      "a": 0.53,
+      "clip": null,
+      "blur": 19
+    },
+    {
+      "id": "fringe.bang",
+      "layer": "fringe",
+      "k": "选区",
+      "col": [
+        235,
+        -5,
+        117,
+        419,
+        "281f49",
+        "$hair",
+        "$strand",
+        "fde3e5"
+      ],
+      "d": "@bang",
+      "a": 0.96,
+      "blur": 0
+    },
+    {
+      "id": "fringe.bangsilk",
+      "layer": "fringe",
+      "k": "笔触",
+      "col": "$strand",
+      "d": "M78 -50 Q170 113 400 201",
+      "w": 57,
+      "preset": "silk",
+      "a": 0.75,
+      "clip": "@bang"
+    },
+    {
+      "id": "fringe.side",
+      "layer": "fringe",
+      "k": "选区",
+      "col": [
+        915,
+        -5,
+        797,
+        419,
+        "281f49",
+        "$hair",
+        "$strand",
+        "fde3e5"
+      ],
+      "d": "@side",
+      "a": 0.96,
+      "blur": 0
+    },
+    {
+      "id": "fringe.sidesilk",
+      "layer": "fringe",
+      "k": "笔触",
+      "col": "$strand",
+      "d": "M673 -8 Q832 309 1030 351",
+      "w": 57,
+      "preset": "silk",
+      "a": 0.75,
+      "clip": "@side"
+    },
+    {
+      "id": "fringe.shine",
+      "layer": "fringe",
+      "k": "选区",
+      "col": "$strand",
+      "d": "M639 22 Q764 202 902 256 Q805 235 748 179 Q775 218 789 233 Q719 159 639 22 Z",
+      "a": 0.85,
+      "clip": "@side",
+      "blur": 0
+    },
+    {
+      "id": "fringe.hairline",
+      "layer": "fringe",
+      "k": "笔触",
+      "col": "$hair",
+      "d": "M-19 15 Q135 207 384 241",
+      "w": 4,
+      "preset": "hair",
+      "a": 0.96
+    },
+    {
+      "id": "fringe.fine",
+      "layer": "fringe",
+      "k": "笔触",
+      "col": "fff1dc",
+      "d": "M-7 39 Q124 214 377 257",
+      "w": 2,
+      "preset": "hair",
+      "a": 0.95
+    },
+    {
+      "id": "fringe.edge",
+      "layer": "fringe",
+      "k": "笔触",
+      "col": "$strand",
+      "d": "M673 40 C794 234 674 309 870 564",
+      "w": 6,
+      "preset": "hair",
+      "a": 0.93,
+      "normal": [
+        1,
+        -0.5
+      ],
+      "material": "hair"
+    },
+    {
+      "id": "fringe.loose",
+      "layer": "fringe",
+      "k": "笔触",
+      "col": "b088ba",
+      "d": "M867 3 C951 332 749 482 521 571",
+      "w": 9,
+      "preset": "hair",
+      "a": 0.94
+    },
+    {
+      "id": "fringe.loose2",
+      "layer": "fringe",
+      "k": "笔触",
+      "col": "fff4ee",
+      "d": "M876 7 C931 362 784 473 471 592",
+      "w": 3,
+      "preset": "hair",
+      "a": 0.88
+    },
+    {
+      "id": "fringe.left",
+      "layer": "fringe",
+      "k": "选区",
+      "col": [
+        0,
+        318,
+        130,
+        632,
+        "$hair",
+        "$strand",
+        "ffd6dd"
+      ],
+      "d": "M-5 120 Q24 535 230 737 L-5 749 Z",
+      "a": 1,
+      "blur": 0
+    },
+    {
+      "id": "fringe.loose3",
+      "layer": "fringe",
+      "k": "笔触",
+      "col": "$strand",
+      "d": "M-4 284 Q110 662 416 724",
+      "w": 7,
+      "preset": "hair",
+      "a": 0.86
+    },
+    {
+      "id": "fringe.sweep",
+      "layer": "fringe",
+      "k": "笔触",
+      "col": "$strand",
+      "d": "M-18 194 Q44 513 258 727",
+      "w": 31,
+      "preset": "silk",
+      "a": 0.75
+    },
+    {
+      "id": "fringe.wisps",
+      "layer": "fringe",
+      "k": "笔触",
+      "col": "fff3e5",
+      "d": "M-16 316 Q78 615 371 717",
+      "w": 2,
+      "preset": "hair",
+      "a": 0.93
+    },
+    {
+      "id": "fringe.wisps2",
+      "layer": "fringe",
+      "k": "笔触",
+      "col": "fff3e5",
+      "d": "M716 13 Q857 227 988 238",
+      "w": 2,
+      "preset": "hair",
+      "a": 0.93
+    },
+    {
+      "id": "foil.wire",
+      "layer": "foil",
+      "k": "笔触",
+      "col": "$sun",
+      "d": "M710 -10 Q818 206 987 215",
+      "w": 8,
+      "preset": "ink",
+      "a": 1,
+      "normal": [
+        -1,
+        -0.5
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "foil.one",
+      "layer": "foil",
+      "k": "选区",
+      "col": "$sun",
+      "d": "M857 124 Q857 173 883.46 173 Q857 173 857 222 Q857 173 830.54 173 Q857 173 857 124 Z",
+      "a": 1,
+      "blur": 0
+    },
+    {
+      "id": "foil.two",
+      "layer": "foil",
+      "k": "选区",
+      "col": "$sun",
+      "d": "M908 189 Q908 209 918.8 209 Q908 209 908 229 Q908 209 897.2 209 Q908 209 908 189 Z",
+      "a": 1,
+      "blur": 0
+    },
+    {
+      "id": "foil.bloom",
+      "layer": "foil",
+      "k": "柔光",
+      "col": "$sun",
+      "dot": [
+        856,
+        175,
+        73,
+        76
+      ],
+      "a": 0.62
+    },
+    {
+      "id": "foil.glint",
+      "layer": "foil",
+      "k": "点彩",
+      "col": "ffffff",
+      "dot": [
+        858,
+        171,
+        6,
+        6
+      ],
+      "a": 1
+    },
+    {
+      "id": "foil.dust",
+      "layer": "foil",
+      "k": "选区",
+      "col": "fff9ed",
+      "d": "M239 546 Q239 563 248.18 563 Q239 563 239 580 Q239 563 229.82 563 Q239 563 239 546 Z",
+      "a": 1,
+      "blur": 0
+    },
+    {
+      "id": "foil.dust2",
+      "layer": "foil",
+      "k": "选区",
+      "col": "fff9ed",
+      "d": "M204 562 Q204 571 208.86 571 Q204 571 204 580 Q204 571 199.14 571 Q204 571 204 562 Z",
+      "a": 1,
+      "blur": 0
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "width": 1080,
+  "height": 720,
+  "strokes": 434,
+  "empty": [],
+  "hidden": [],
+  "regions": [
+    {
+      "name": "晚霞",
+      "file": "detail-1.png",
+      "region": [
+        408,
+        120,
+        456,
+        292
+      ]
+    },
+    {
+      "name": "归舟",
+      "file": "detail-2.png",
+      "region": [
+        465,
+        396,
+        310,
+        162
+      ]
+    },
+    {
+      "name": "花枝",
+      "file": "detail-3.png",
+      "region": [
+        0,
+        0,
+        447,
+        312
+      ]
+    }
+  ],
+  "probes": [],
+  "warnings": []
+}

@@ -1,0 +1,59 @@
+{
+  "width": 1920,
+  "height": 1440,
+  "strokes": 168,
+  "empty": [],
+  "hidden": [],
+  "regions": [
+    {
+      "name": "虹膜",
+      "file": "detail-1.png",
+      "region": [
+        257,
+        176,
+        398,
+        365
+      ]
+    },
+    {
+      "name": "眼尾",
+      "file": "detail-2.png",
+      "region": [
+        43,
+        200,
+        210,
+        206
+      ]
+    },
+    {
+      "name": "发丝",
+      "file": "detail-3.png",
+      "region": [
+        655,
+        122,
+        295,
+        361
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "layer": "sea",
+      "x": 421,
+      "y": 395,
+      "min": 250,
+      "alpha": 255,
+      "pass": true
+    },
+    {
+      "layer": "sea",
+      "x": 125,
+      "y": 110,
+      "min": 0,
+      "max": 0,
+      "alpha": 0,
+      "pass": true
+    }
+  ],
+  "warnings": []
+}

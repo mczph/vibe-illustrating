@@ -1,4 +1,4 @@
-const W=1365,H=2048, node=typeof document==='undefined';
+const node=typeof document==='undefined';
 const lib=node?require('@napi-rs/canvas'):window, P=lib.Path2D;
 function canvas(w,h){if(node)return lib.createCanvas(w,h);let c=document.createElement('canvas');c.width=w;c.height=h;return c}
 const ctx=c=>c.getContext('2d'), clamp=x=>Math.max(0,Math.min(1,x)), ease=x=>x*x*(3-2*x);
@@ -23,6 +23,32 @@ function gradient(c,col){
  let [x,y,X,Y,...colors]=col,g=Y===null?c.createRadialGradient(x,y,0,x,y,X):c.createLinearGradient(x,y,X,Y);
  colors.forEach((a,i)=>g.addColorStop(i/(colors.length-1),'#'+a));return g
 }
+// 斜锋蘸水笔：顺路径重采样，以走向和弧长调节接触宽度。
+// 笔尖位移在设计坐标内计算，局部重绘与全图使用相同的轨迹。
+function quill(c,a,e){
+ const right=[], [f,b,g]=e.press||[1,1,1],len=e.len||1
+ const phase=((a[0][0]*.3+a[0][1]*.7)%13)
+
+ c.beginPath()
+ for(let j=1;j<a.length;j++){
+   const [x,y,s]=a[j-1], [X,Y,S]=a[j],distance=S-s
+   if(distance<.0001)continue
+   const ang=Math.atan2(Y-y,X-x),u=Math.sin(ang),v=-Math.cos(ang)
+   const nib=.83-.34*Math.cos(2*ang+1.25)
+   let N=Math.max(1,Math.ceil(distance/.96))
+   for(let i=0;i<=N;i++){
+     const t=i/N,l=s+distance*t,q=Math.min(1,l/len)
+     const p=f*(1-q)+g*q+(b-(f+g)*.5)*Math.sin(Math.PI*q)**.72
+     const w=p*e.w*.5*Math.max(.16,nib+.225*Math.sin(l*.055+phase)+.096*Math.sin(l*.218+phase)+.08*Math.cos(l*1.53))
+     const off=.31*Math.sin(l*.148+phase)+.118*Math.cos(.875*l+phase)+.075*Math.sin(l*2.7)
+     let cx=x+t*(X-x)+u*off,cy=y+t*(Y-y)+v*off
+     c.lineTo(cx+u*w,cy+v*w)
+     right.push([cx-u*w,cy-v*w])
+   }
+ }
+ for(let i=right.length-1;i>=0;i--)c.lineTo(...right[i])
+ c.closePath();c.fill()
+}
 function draw(c,e,t=1){
  if(!e.d||t<=0)return;
  c.save();c.globalAlpha=e.a;if(e.blur)c.filter='blur('+Math.max(.2,e.blur*c.getTransform().a)+'px)';if(e.clip)c.clip(new P(e.clip));
@@ -40,7 +66,7 @@ function draw(c,e,t=1){
  }else{
  let a=part(e,t);if(a.length>1){
  c.lineCap='round';c.lineJoin='round';c.lineWidth=e.w;
- if(!e.press){c.beginPath();for(let p of a)c.lineTo(p[0],p[1]);c.stroke()}
+ if(e.quill)quill(c,a,e);else if(!e.press){c.beginPath();for(let p of a)c.lineTo(p[0],p[1]);c.stroke()}
  else{
  let side=[];c.beginPath();
  for(let i=0;i<a.length;i++){let p=a[i],u=a[Math.max(0,i-1)],v=a[Math.min(a.length-1,i+1)],ang=Math.atan2(v[1]-u[1],v[0]-u[0]),q=p[2]/(e.len||1),[f,b,g]=e.press,w=e.w*.5*(f*(1-q)+g*q+(b-(f+g)*.5)*Math.sin(Math.PI*q)**.72),x=w*Math.sin(ang),y=w*Math.cos(ang);c.lineTo(p[0]+x,p[1]-y);side.push([p[0]-x,p[1]+y])}
@@ -64,29 +90,4 @@ function cursor(e,time){
  let q=ease(clamp((time-e.start)/e.lift)),a=e.prev,b=e.from;
  return [a[0]+q*(b[0]-a[0])+(b[1]-a[1])*q*(1-q)*.21,a[1]+q*(b[1]-a[1])-(b[0]-a[0])*q*(1-q)*.21]
 }
-function state(data,scale){
- let w=Math.round(W*scale),h=Math.round(H*scale),mk=()=>canvas(w,h),layers=data.layers.map(l=>({...l,show:true,alpha:1})),flat=mk(),cache=mk(),top=mk(),scratch=mk(),idx=0,dirty=true;
- function commit(e){
- let l=layers[e.l];if(e.d){if(!l.c)l.c=mk();let c=ctx(l.c);c.setTransform(w/W,0,0,h/H,0,0);draw(c,e)}
- if(e.alpha!=null)l.alpha=e.alpha;if(e.show!=null)l.show=e.show;
- }
- function put(c,l,b=l.c){if(!b||!(l.on??l.show))return;c.globalAlpha=l.opacity??l.alpha;c.globalCompositeOperation=l.mode||'source-over';c.drawImage(b,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over'}
- function clear(v){let c=ctx(v);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);return c}
- function frame(time,force=false){
- let es=data.events;
- if(idx&&time<es[idx-1].end){for(let l of layers){if(l.c)clear(l.c);l.c=null;l.show=true;l.alpha=1}idx=0;dirty=true}
- while(idx<es.length&&time>=es[idx].end){commit(es[idx++]);dirty=true}
- let e=es[idx]||es.at(-1),l=layers[e.l],t=idx==es.length?1:fraction(e,time);
- if(dirty||force){
- let a=clear(cache),b=clear(top);a.fillStyle='white';a.fillRect(0,0,w,h);
- layers.forEach((z,j)=>{if(j<e.l)put(a,z);if(j>e.l&&!z.mode)put(b,z)});dirty=false}
- let c=clear(flat);c.drawImage(cache,0,0);
- let sc=clear(scratch);if(l.c)sc.drawImage(l.c,0,0);
- if(idx<es.length){sc.setTransform(w/W,0,0,h/H,0,0);draw(sc,e,t)}
- put(c,l,scratch);c.drawImage(top,0,0);
- layers.forEach((z,j)=>{if(j>e.l&&z.mode)put(c,z)});
- return {flat,e,t,layers,idx,scratch}
- }
- return {layers,frame,flat}
-}
-if(node)module.exports={W,H,ctx,canvas,init,state,draw,part,fraction,cursor,clamp,ease,gradient,P}
+if(node)module.exports={ctx,canvas,init,draw,part,fraction,cursor,clamp,ease,gradient,P}
