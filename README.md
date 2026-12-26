@@ -1,8 +1,8 @@
-# code-art
+# vibe-illustrating
 
 一幅可以逐笔回看的程序化重绘。打开研习室，停在 **12:14**，观察食指如何从鬓发后面伸出来。切到成图，在「手指」里隐藏过指发丝，就能看到被遮住的拇指。再向前退几笔，看看指尖下的影子怎样连成掌心的暗面。
 
-[下载工程和离线教学](https://github.com/mczph/code-art/archive/refs/tags/v1.0.0.zip) · [分层 PSD](https://github.com/mczph/code-art/releases/tag/v1.0.0) · [通用重绘提示词](提示词/通用二次元角色重绘提示词.md) · [复现指南](工程/README.md)
+[下载最新工程和离线教学](https://github.com/mczph/vibe-illustrating/archive/refs/heads/main.zip) · [分层 PSD](https://github.com/mczph/vibe-illustrating/releases/tag/v1.0.0) · [通用重绘提示词](提示词/通用二次元角色重绘提示词.md) · [复现指南](工程/README.md) · [改名前的版本](https://github.com/mczph/vibe-illustrating/tree/legacy)
 
 <img src="封面/梅娅-纯界面-4x3.jpg" alt="梅娅，代码绘制的银发角色与中文版 Photoshop 模拟界面" width="800">
 
@@ -13,10 +13,14 @@
 | 看成稿 | [2730 × 4096 PNG](梅娅.png) · [六处局部](局部/) · [4:3 无字封面](封面/) |
 | 拆解步骤 | 解压 ZIP，双击 [逐笔研习室.html](逐笔研习室.html)。无需联网，空格播放，方向键逐笔切换，滚轮缩放，拖动画布平移 |
 | 分章查看 | [18 张步骤图](步骤/) 从起稿到收尾，每张对应一章结束时的画面 |
-| 改画 | 直接编辑 [PSD](https://github.com/mczph/code-art/releases/download/v1.0.0/mare.psd) 的 16 组、103 个像素图层，或在 [art.js](工程/art.js) 改曲线、颜色、层序和时间 |
+| 改画 | 直接编辑 [PSD](https://github.com/mczph/vibe-illustrating/releases/download/v1.0.0/mare.psd) 的 16 组、103 个像素图层，或在 [art.js](工程/art.js) 改曲线、颜色、层序和时间 |
 | 换一幅参考图 | 将 [通用提示词](提示词/通用二次元角色重绘提示词.md) 与新参考图一起使用。[《梅娅》示例](提示词/梅娅任务配置.md) 展示如何指定局部要求 |
 
 GitHub 的文件页面只展示 HTML 源码。下载解压后再用浏览器打开。分层文件在本地名为 `梅娅.psd`，Release 中使用英文名 `mare.psd`。视频仅在本地导出。
+
+## 重绘时怎样减少 AI 味
+
+先从参考图取少量代表色，保留角色的基本配色。关掉高光和纹理，把画面缩成灰度小图。如果脸、发梢和每道衣褶都同样抢眼，先调整整幅画的明暗。再放大检查重复饰品的朝向，隐藏前景和它的投影，看看被遮住的结构是否连得上。具体做法见[通用提示词第三、四节](提示词/通用二次元角色重绘提示词.md)。
 
 ## 研习室时间索引
 
